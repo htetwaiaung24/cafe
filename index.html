@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+<link rel="stylesheet" href="style.css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,9 +16,25 @@
         <section>
             <h2>店舗紹介</h2>
             <p>Cafe KOMOREBIは、日々の忙しさから少し離れ、自分らしい時間を過ごしていただくための小さなカフェです。</p>
-            <img src="人物その他リサイズ/森川珈琲店の紹介コラージュ-2.jpg"
-                 alt="コーヒーを淹れる店主、ケーキを作るスタッフ、店主の趣味と愛猫むぎの紹介写真"
-                 width="600">
+            <div class="slideshow">
+    <div class="slides">
+        <img src="人物その他リサイズ/森川珈琲店の紹介コラージュ-2.jpg"
+             alt="カフェのスタッフと愛猫むぎの紹介">
+        <img src="人物その他リサイズ/温もりのカフェで淹れるハンドドリップコーヒー-1.jpg"
+             alt="ハンドドリップでコーヒーを淹れる様子">
+        <img src="人物その他リサイズ/焼き菓子を飾るカフェのひととき.jpg"
+             alt="カフェの焼き菓子">
+        <img src="人物その他リサイズ/花咲くケーキと温かなカフェ.jpg"
+             alt="カフェのケーキ">
+        <img src="人物その他リサイズ/ジャズの調べとコーヒー.jpg"
+             alt="ジャズとコーヒー">
+        <img src="人物その他リサイズ/窓辺のカメラと秋景色-1.jpg"
+             alt="窓辺のカメラと秋の景色">
+        <img src="人物その他リサイズ/木の椅子で眠るむぎ-2.jpg"
+             alt="木の椅子で眠る猫のむぎ">
+    </div>
+</div>
+<button type="button" id="slide-toggle">一時停止</button>
         </section>
 
         <section>
@@ -75,5 +92,38 @@
     <footer>
         <p>© 2026 Cafe KOMOREBI.</p>
     </footer>
+<script>
+    const slides = document.querySelector(".slides");
+    const button = document.querySelector("#slide-toggle");
+    const total = slides.children.length;
+    let current = 0;
+    let timer = null;
+
+    function nextSlide() {
+        current = (current + 1) % total;
+        slides.style.transform = `translateX(-${current * 100}%)`;
+    }
+
+    function startSlideshow() {
+        timer = setInterval(nextSlide, 4000);
+        button.textContent = "一時停止";
+    }
+
+    button.addEventListener("click", function () {
+        if (timer === null) {
+            startSlideshow();
+        } else {
+            clearInterval(timer);
+            timer = null;
+            button.textContent = "再生";
+        }
+    });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        button.textContent = "再生";
+    } else {
+        startSlideshow();
+    }
+</script>
 </body>
 </html>
